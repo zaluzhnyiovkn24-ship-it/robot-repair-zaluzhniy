@@ -7,8 +7,9 @@
 Adventure Game: Robot Repair (Unity Technologies), Unity 6.3, URP.
 ## Як запустити
 
-Відкрити теку проєкту через Unity Hub, редактор 6.3, відкрити сцену рів-
-ня, натиснути Play.
+Збірка для Windows: розпакувати архів з релізу (Releases на GitHub) і запустити RobotRepair.exe, Unity не потрібен.
+
+З вихідників: клонувати репозиторій, у Unity Hub додати проєкт з диска, редактор Unity 6.3 LTS (6000.3.28f1). Перший імпорт триває кілька хвилин. Відкрити сцену Assets/Scenes/MyLevel і натиснути Play. Керування: WASD, стрілки або лівий стік, C кидає деталь, X розмовляє з NPC.
 
 ## Що зроблено
 • Заняття 3: проєкт запущено, перемкнуто набір артів
@@ -17,6 +18,9 @@ Adventure Game: Robot Repair (Unity Technologies), Unity 6.3, URP.
 • Юніт 3 (лабораторна 4): здоров'я робота, аптечки, зони шкоди, невразливість після удару
 • Юніт 4 (лабораторна 5): ворог-патруль, анімації ворога й робота, снаряд на клавішу C, який лагодить ворога
 • Юніт 5 (лабораторна 6): смуга здоров'я й лічильник у UI Toolkit, два NPC з променем і репліками, екрани перемоги й поразки, перезапуск рівня
+• Лабораторна 7: власний рівень MyLevel із трьох ділянок (36 × 14 клітинок), поля amount і damage, варіанти префабів EnemyFast і CollectibleHealthBig, бланк docs/analysis-sheet.docx
+• Лабораторна 8: механіка-твіст, плита TimedSwitch відчиняє двері на openTime секунд; префаб Switch і варіант SwitchLong; tuning table docs/tuning-table.md, план плейтесту docs/playtest-plan.md
+• Лабораторна 9: звук і спалах на удар та аптечку, стартовий екран, музика, збірка для Windows, GDD версії 1.0
 • План рівня: docs/level-plan.png, фізичний паспорт: docs/physical-passport.md, портрет гравця: docs/player-portrait.md, розбір балансу: docs/balance-analysis.md, сюжетна рамка: docs/story-frame.md, макет HUD: docs/hud-layout.md, розбір шаблону GDD: docs/gdd-template-review.md, дизайн-документ: docs/GDD.docx
 
 ## Щоденник розробника
