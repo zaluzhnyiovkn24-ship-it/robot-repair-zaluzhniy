@@ -5,6 +5,9 @@ public class EnemyController : MonoBehaviour
     public float speed;
     public bool vertical;
     public float changeTime = 3.0f;
+    public int damage = 1;
+    // ворог, що час від часу випадково міняє вісь руху (галочка вимкнена за замовчуванням)
+    public bool randomAxis = false;
 
     Rigidbody2D rigidbody2d;
     Animator animator;
@@ -28,6 +31,10 @@ public class EnemyController : MonoBehaviour
         if (timer < 0)
         {
             direction = -direction;
+            if (randomAxis && Random.value < 0.5f)
+            {
+                vertical = !vertical;
+            }
             timer = changeTime;
         }
     }
@@ -66,7 +73,7 @@ public class EnemyController : MonoBehaviour
 
         if (player != null)
         {
-            player.ChangeHealth(-1);
+            player.ChangeHealth(-damage);
         }
     }
 

@@ -15,6 +15,10 @@ public class UIHandler : MonoBehaviour
     private VisualElement m_WinScreen;
     private VisualElement m_LoseScreen;
 
+    public Texture2D winImage;
+    public Texture2D loseImage;
+    private Label m_DoorLabel;
+
     private Label m_FixedLabel;
     private int m_Fixed;
     private int m_Total;
@@ -40,8 +44,29 @@ public class UIHandler : MonoBehaviour
         m_LoseScreen = root.Q<VisualElement>("LoseScreenContainer");
         m_WinScreen = root.Q<VisualElement>("WinScreenContainer");
 
+        // власні картинки екранів перемоги й поразки (якщо задані в Inspector)
+        if (winImage != null)
+        {
+            m_WinScreen.Q<VisualElement>("WinScreen").style.backgroundImage = new StyleBackground(winImage);
+        }
+        if (loseImage != null)
+        {
+            m_LoseScreen.Q<VisualElement>("LoseScreen").style.backgroundImage = new StyleBackground(loseImage);
+        }
+
         m_FixedLabel = root.Q<Label>("FixedCounterLabel");
         UpdateCounter();
+
+        // залишок часу дверей під лічильником; з'являється, поки двері відчинені
+        m_DoorLabel = new Label();
+        m_DoorLabel.style.position = Position.Absolute;
+        m_DoorLabel.style.top = 230;
+        m_DoorLabel.style.right = 60;
+        m_DoorLabel.style.fontSize = 34;
+        m_DoorLabel.style.unityFontStyleAndWeight = FontStyle.Bold;
+        m_DoorLabel.style.color = new Color(1f, 0.95f, 0.5f);
+        m_DoorLabel.style.display = DisplayStyle.None;
+        root.Add(m_DoorLabel);
     }
 
     private void Update()
@@ -83,6 +108,22 @@ public class UIHandler : MonoBehaviour
     {
         m_Total = total;
         UpdateCounter();
+    }
+
+    // Залишок часу відчинених дверей; 0 або менше ховає напис
+    public void SetDoorTimer(float seconds)
+    {
+        if (m_DoorLabel == null)
+        {
+            return;
+        }
+        if (seconds <= 0f)
+        {
+            m_DoorLabel.style.display = DisplayStyle.None;
+            return;
+        }
+        m_DoorLabel.style.display = DisplayStyle.Flex;
+        m_DoorLabel.text = "Двері: " + seconds.ToString("0.0") + " с";
     }
 
     // Викликає Fix() ворога після влучання снаряда
